@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محمّل يوتيوب — تحميل الصوت والفيديو على Windows</title>
+<meta name="description" content="أداة سطح مكتب خفيفة وبسيطة لتحميل الصوت والفيديو من يوتيوب بجودة عالية على Windows بدون أي إضافات.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0e0f12;color:#f3f4f6;font:17px/1.85 'Segoe UI',Tahoma,Arial,sans-serif;--accent:#f3f4f6;--muted:#8b92a0;--surface:#16181d;--line:#262932}
+main,header,footer{width:min(1120px,90%);margin:auto}
+header,footer,nav,.logo,.download{display:flex;align-items:center;justify-content:space-between}
+header{height:84px;border-bottom:1px solid var(--line)}
+nav{gap:24px;font-size:15px}
+.logo{gap:10px;font-size:20px;font-weight:700;letter-spacing:-.4px}
+.logo svg{width:26px;fill:var(--accent)}
+a{color:inherit;text-decoration:none}
+a:hover,summary:hover{color:#ffffff}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding:70px 0 76px}
+.v{color:var(--muted);font:bold 13px monospace;letter-spacing:1px}
+.v:before{content:'';display:inline-block;background:#4ade80;width:8px;height:8px;border-radius:50%;margin-left:10px}
+h1{font-size:clamp(38px,4.2vw,60px);line-height:1.3;margin:16px 0}
+em{font-style:normal;color:#ffffff}
+p,small,footer{color:var(--muted)}
+p{margin:0 0 26px}
+.download{display:inline-flex;background:var(--accent);color:#0e0f12;border-radius:10px;gap:14px;font-weight:700;padding:13px 26px;transition:background-color .15s}
+.download:hover{color:#0e0f12;background:#ffffff}
+.download svg{width:21px}
+small{display:block;margin-top:12px;font-size:13px}
+figure{margin:0;padding:32px 0;position:relative;background:radial-gradient(ellipse,#1f232c,transparent 72%)}
+figure:before{content:'';position:absolute;inset:0;background-image:radial-gradient(#363b47 1px,transparent 1px);background-size:19px 19px;mask-image:radial-gradient(ellipse,#000,transparent 78%)}
+.window{position:relative;width:min(82%,420px);margin:auto;border:1px solid #323642;border-radius:14px;overflow:hidden;box-shadow:0 25px 50px #0008;background:#0e0f12}
+.bar{padding:8px 14px;color:var(--muted);font-size:12px;background:#16181d;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+img{display:block;width:100%}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;padding:42px 0 22px;border-block:1px solid var(--line)}
+h2,h3{margin:0 0 10px;color:#f9fafb}
+h3{font-size:20px}
+article p,details p,footer{font-size:15px}
+article b{font:14px monospace;color:#d1d5db}
+.faq{margin:54px auto;width:min(760px,100%)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:14px 0;font-weight:600;color:#e5e7eb}
+details a,footer a{color:#e5e7eb;text-decoration:underline;text-underline-offset:4px}
+code{display:block;overflow-wrap:anywhere;font-size:13px;direction:ltr;background:var(--surface);border:1px solid var(--line);padding:10px 14px;border-radius:8px;margin-bottom:20px;color:#d1d5db}
+footer{padding:20px 0;border-top:1px solid var(--line)}
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:28px}
+details p:last-child{margin-bottom:18px}
+a:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media(max-width:760px){
+  .hero,.features{grid-template-columns:1fr;gap:14px}
+  .hero{padding:40px 0 24px}
+  .features{padding:22px 0}
+  .logo{font-size:17px}
+  nav{gap:12px;font-size:13px}
+  header{height:68px}
+  figure{padding:22px 0}
+  .window{width:90%}
+  h1{font-size:clamp(30px,8.5vw,44px)}
+  footer{font-size:13px}
+}
+</style>
+<header>
+  <a class="logo" href="#">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.42L11 13.59V4a1 1 0 0 1 1-1ZM4 19a1 1 0 0 1 1-1h14a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1Z"/></svg>
+    <span>محمّل يوتيوب</span>
+  </a>
+  <nav>
+    <a href="#features">المميزات</a>
+    <a href="#faq">الأسئلة</a>
+    <a href="https://github.com/mahmoudalhaddad06/youtube-downloader">GitHub</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <span class="v">الإصدار 1.0.0 · Windows x64</span>
+      <h1>حمّل الصوت والفيديو<br><em>بواجهة بسيطة</em></h1>
+      <p>أداة سطح مكتب خفيفة ومستقلة لتحميل المقاطع من يوتيوب بصيغ الصوت أو الفيديو مباشرة إلى جهازك، بدون إعلانات أو خطوات تثبيت معقدة.</p>
+      <a class="download" href="https://github.com/mahmoudalhaddad06/youtube-downloader/releases/download/v1.0.0/YouTubeDownloader.exe">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.42L11 13.59V4a1 1 0 0 1 1-1ZM4 19a1 1 0 0 1 1-1h14a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1Z"/></svg>
+        <span>تحميل لنظام Windows</span>
+      </a>
+      <small>ملف تشغيل مباشر <bdi>YouTubeDownloader.exe</bdi> · حجم 87.1 MB · يعمل على Windows 10 و 11</small>
+    </div>
+    <figure>
+      <div class="window">
+        <div class="bar"><span>محمّل يوتيوب</span><span dir="ltr">v1.0.0</span></div>
+        <img src="preview.png" alt="معاينة واجهة تطبيق محمّل يوتيوب">
+      </div>
+    </figure>
+  </section>
+
+  <section class="features" id="features">
+    <article>
+      <b>01 · صوت وفيديو</b>
+      <h3>صيغ متعددة وجودات عالية</h3>
+      <p>استخرج الصوت بصيغ <bdi>MP3</bdi> و <bdi>M4A</bdi> و <bdi>WAV</bdi> و <bdi>OPUS</bdi> و <bdi>FLAC</bdi> حتى <bdi>320 kbps</bdi>، أو حمّل الفيديو بدقة تصل إلى <bdi>1080p</bdi> وأعلى جودة متاحة.</p>
+    </article>
+    <article>
+      <b>02 · ملف واحد مستقل</b>
+      <h3>لا يحتاج تثبيت أي برامج</h3>
+      <p>يأتي التطبيق مدمجاً بمحرك التحميل <bdi>yt-dlp</bdi> وأداة المعالجة <bdi>FFmpeg</bdi> داخل ملف واحد جاهز للتشغيل فوراً.</p>
+    </article>
+    <article>
+      <b>03 · واجهة عربية</b>
+      <h3>تصميم هادئ وبسيط</h3>
+      <p>واجهة عربية باتجاه <bdi>RTL</bdi> سليم مع فحص الرابط قبل التحميل، ودعم قوائم التشغيل، ومتابعة التقدم لحظة بلحظة.</p>
+    </article>
+  </section>
+
+  <section class="faq" id="faq">
+    <h2>الأسئلة الشائعة</h2>
+    <details>
+      <summary>هل أحتاج إلى تثبيت Python أو FFmpeg لتشغيل البرنامج؟</summary>
+      <p>لا، ملف <bdi>YouTubeDownloader.exe</bdi> مستقل بالكامل ويحتوي على كل ما يلزم للتشغيل مباشرة على Windows 10 و 11.</p>
+    </details>
+    <details>
+      <summary>أين تُحفظ الملفات المحمّلة؟</summary>
+      <p>تُحفظ افتراضياً داخل مجلد <bdi>Downloads\YouTube</bdi>، ويمكنك تغيير مجلد الحفظ أو فتحه مباشرة من داخل التطبيق.</p>
+    </details>
+    <details>
+      <summary>لماذا قد يعرض Windows SmartScreen تنبيهاً عند الفتح لأول مرة؟</summary>
+      <p>لأن الملف لا يحمل شهادة توقيع رقمي تجارية. يمكنك التحقق من سلامة الملف بمقارنة بصمة <bdi>SHA-256</bdi> التالية مع الملف المحمّل:</p>
+      <code>7c09515c51d2b56b43ef4221d8f27d54adea4e5f644f94321e2b2d3cb95e5a70</code>
+    </details>
+  </section>
+
+  <section class="faq" id="releases">
+    <h2>الإصدارات</h2>
+    <p>الإصدار 1.0.0 — واجهة عربية بسيطة تدعم تحميل الصوت والفيديو وفحص الروابط وقوائم التشغيل في ملف تنفيذي واحد.</p>
+    <a class="download" href="https://github.com/mahmoudalhaddad06/youtube-downloader/releases">عرض الإصدارات على GitHub</a>
+  </section>
+</main>
+<footer>
+  <span dir="ltr">YouTube Downloader · v1.0.0 <small style="display:inline;font-size:12px;margin:0 6px">by Mahmoud AlHaddad</small></span>
+  <a href="https://github.com/mahmoudalhaddad06/youtube-downloader/issues">الإبلاغ عن مشكلة</a>
+</footer>
+</html>
